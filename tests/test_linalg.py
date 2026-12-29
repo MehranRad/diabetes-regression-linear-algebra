@@ -40,9 +40,6 @@ def test_qr_and_svd_agree_with_each_other():
 
 
 def test_svd_solver_handles_rank_deficient_matrix():
-    # Third column is exactly twice the second: A is rank deficient, so the
-    # normal equations are singular but the SVD solver must still return the
-    # minimum-norm solution, matching pinv.
     x = np.linspace(0, 1, 20)
     A = np.c_[np.ones_like(x), x, 2 * x]
     y = 1.0 + 3.0 * x
@@ -54,9 +51,9 @@ def test_hat_matrix_is_orthogonal_projection():
     rng = np.random.default_rng(3)
     A = rng.normal(size=(40, 4))
     H = hat_matrix(A)
-    assert H == pytest.approx(H.T, abs=1e-12)          # symmetric
-    assert H @ H == pytest.approx(H, abs=1e-12)        # idempotent
-    assert np.trace(H) == pytest.approx(4.0, abs=1e-10)  # trace = rank
+    assert H == pytest.approx(H.T, abs=1e-12)
+    assert H @ H == pytest.approx(H, abs=1e-12)
+    assert np.trace(H) == pytest.approx(4.0, abs=1e-10)
     y = rng.normal(size=40)
     assert A.T @ (y - H @ y) == pytest.approx(np.zeros(4), abs=1e-10)
 
@@ -64,7 +61,7 @@ def test_hat_matrix_is_orthogonal_projection():
 def test_vif_of_orthogonal_columns_is_one():
     rng = np.random.default_rng(5)
     M = rng.normal(size=(50, 4))
-    Q, _ = np.linalg.qr(M - M.mean(axis=0))   # centered, so correlation = I
+    Q, _ = np.linalg.qr(M - M.mean(axis=0))
     vif = variance_inflation_factors(Q, list("abcd"))
     assert list(vif.values) == pytest.approx([1.0]*4, abs=1e-8)
 
@@ -73,7 +70,6 @@ def test_design_matrix_shape_and_intercept():
     A = design_matrix(Xtr)
     assert A.shape == (len(Xtr), len(FEATS13) + 1)
     assert A[:, 0] == pytest.approx(np.ones(len(Xtr)))
-    # Standardized feature columns have (numerically) zero mean.
     assert A[:, 1:].mean(axis=0) == pytest.approx(np.zeros(len(FEATS13)), abs=1e-12)
 
 

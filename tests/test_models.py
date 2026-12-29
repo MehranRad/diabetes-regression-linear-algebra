@@ -33,7 +33,6 @@ def test_metrics_on_known_values():
     m = regression_metrics([1.0, 2.0, 3.0], [1.0, 2.0, 5.0])
     assert m["RMSE"] == pytest.approx(np.sqrt(4 / 3))
     assert m["MAE"] == pytest.approx(2 / 3)
-    # SSE = 4, SST = 2, so R² = 1 - 4/2 = -1 (worse than predicting the mean).
     assert m["R²"] == pytest.approx(-1.0)
     perfect = regression_metrics([1.0, 2.0, 3.0], [1.0, 2.0, 3.0])
     assert perfect == {"RMSE": 0.0, "MAE": 0.0, "R²": 1.0}
@@ -41,8 +40,8 @@ def test_metrics_on_known_values():
 
 def test_adj_r2_known_value_and_undefined_case():
     assert adj_r2(0.5, n=101, p=10) == pytest.approx(1 - 0.5 * 100 / 90)
-    assert np.isnan(adj_r2(0.5, n=20, p=19))   # n - p - 1 = 0
-    assert np.isnan(adj_r2(0.5, n=20, p=25))   # p > n, as in Poly deg 3
+    assert np.isnan(adj_r2(0.5, n=20, p=19))
+    assert np.isnan(adj_r2(0.5, n=20, p=25))
 
 
 def test_ols_pipeline_fits_raw_inputs_and_counts_columns():
@@ -51,5 +50,4 @@ def test_ols_pipeline_fits_raw_inputs_and_counts_columns():
     assert pred.shape == (len(Xte),)
     assert np.isfinite(pred).all()
     assert n_cols(ols) == len(FEATS13)
-    # Coefficients are on the standardized 13 features.
     assert len(ols[-1].coef_) == len(FEATS13)

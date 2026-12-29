@@ -41,15 +41,13 @@ def regression_metrics(y_true, y_pred):
             "R²": r2_score(y_true, y_pred)}
 
 
-# Kernel Ridge and SVR do not fit a fixed set of p coefficients, so the
-# adjusted R² formula (which counts coefficients) does not apply to them.
 NO_ADJ_R2 = {"Kernel Ridge (RBF)", "SVR (RBF)"}
 
 
 def n_cols(model):
     est = model.best_estimator_ if hasattr(model, "best_estimator_") else model
     if isinstance(est, TTR): est = est.regressor_
-    return est[:-1].transform(Xtr.iloc[:2]).shape[1]           # columns of the design matrix (without intercept)
+    return est[:-1].transform(Xtr.iloc[:2]).shape[1]
 
 
 def fit_all():

@@ -26,7 +26,7 @@ def panel(title, *children, cls=""):
 
 def build_app(results):
     names = list(MODELS)
-    best = results["CV RMSE"].idxmin()          # chosen by cross-validation, not by the test set
+    best = results["CV RMSE"].idxmin()
     r = results.loc[best]
     stat = lambda v, t: html.Div([html.Strong(v), html.Span(t)], className="stat")
     table = html.Table([html.Thead(html.Tr([html.Th("Model")] + [html.Th(c) for c in results.columns])),

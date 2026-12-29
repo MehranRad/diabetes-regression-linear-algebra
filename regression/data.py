@@ -12,7 +12,7 @@ FEATS13 = RAW + ["ldl_hdl", "bmi_x_bp", "bmi_x_ltg"]
 
 
 def load_data():
-    d = load_diabetes(as_frame=True, scaled=False)          # raw clinical units, no synthetic data
+    d = load_diabetes(as_frame=True, scaled=False)
     X, y = d.data.copy(), d.target.copy()
     X.columns = RAW
     return X, y
@@ -29,9 +29,9 @@ def engineer(X):
     F = pd.DataFrame(X, columns=RAW).copy()
     if (F.hdl == 0).any():
         raise ValueError("hdl must be non-zero to form the ldl/hdl ratio")
-    F["ldl_hdl"] = F.ldl / F.hdl            # atherogenic lipid ratio
-    F["bmi_x_bp"] = F.bmi * F.bp            # obesity x hypertension
-    F["bmi_x_ltg"] = F.bmi * F.ltg          # obesity x triglycerides
+    F["ldl_hdl"] = F.ldl / F.hdl
+    F["bmi_x_bp"] = F.bmi * F.bp
+    F["bmi_x_ltg"] = F.bmi * F.ltg
     return F
 
 
