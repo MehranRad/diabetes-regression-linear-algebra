@@ -177,6 +177,9 @@ place each:
 - Possible extensions: repeated/nested cross-validation for less optimistic
   tuning estimates, bootstrap confidence intervals for the test metrics, and
   a centered-interaction variant of the feature set.
+- The Dash dashboard was tested headlessly (layout and callbacks), but has not
+  yet been visually tested in a browser, so layout or rendering issues may
+  still show up there.
 
 ## License
 
